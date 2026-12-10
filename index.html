@@ -6,7 +6,7 @@
     <title>Kids’ Puzzle &amp; Animal Sounds Apps for iOS & Android | Kostin Apps</title>
     <meta name="description" content="Discover Puzzle Garden picture puzzles and Animal Sounds listening games for young children. Explore both apps for iPhone, iPad, and Android." />
     <link rel="canonical" href="https://kostin.app/" />
-    <meta name="theme-color" content="#f8f5ed" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content="Kids’ Puzzle &amp; Animal Sounds Apps for iOS & Android | Kostin Apps" />
     <meta property="og:description" content="Discover Puzzle Garden and Animal Sounds: picture puzzles, animal sounds, and discovery games for children on iOS and Android." />
     <meta property="og:url" content="https://kostin.app/" />
@@ -37,275 +37,203 @@
     <style>
         :root {
             color-scheme: light;
-            --ink: #202018;
-            --muted: #66665e;
-            --paper: #f8f5ed;
-            --line: rgba(32, 32, 24, 0.1);
-            --radius: 32px;
+            --ink: #1d1d1f;
+            --muted: #56565b;
+            --surface: #f5f5f7;
+            --line: #dedee2;
+            --blue: #0066cc;
+            --radius: 28px;
         }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
             margin: 0;
             color: var(--ink);
-            background:
-                radial-gradient(circle at 8% 8%, rgba(255, 213, 102, 0.22), transparent 27rem),
-                radial-gradient(circle at 92% 18%, rgba(160, 140, 255, 0.18), transparent 31rem),
-                var(--paper);
-            font: 16px/1.55 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #fff;
+            font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             -webkit-font-smoothing: antialiased;
         }
         a { color: inherit; }
         img { display: block; max-width: 100%; }
-        .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
-        .site-header {
+        :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+        .wrap { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
+        .site-header { border-bottom: 1px solid #eeeef0; }
+        .header-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 84px;
+            gap: 16px;
+            min-height: 56px;
         }
         .brand {
+            flex-shrink: 0;
+            font-size: 17px;
+            font-weight: 680;
+            text-decoration: none;
+            letter-spacing: -.025em;
+        }
+        .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px clamp(14px, 3vw, 36px); }
+        .site-nav a {
             display: inline-flex;
             align-items: center;
-            gap: 11px;
-            font-size: 18px;
-            font-weight: 780;
-            text-decoration: none;
-            letter-spacing: -0.02em;
-        }
-        .brand-mark {
-            display: grid;
-            place-items: center;
-            width: 34px;
-            aspect-ratio: 1;
-            border-radius: 11px;
-            color: white;
-            background: var(--ink);
-            font-size: 15px;
-        }
-        nav { display: flex; align-items: center; gap: 28px; }
-        nav a {
-            color: #66665e;
-            font-size: 14px;
-            font-weight: 650;
-            text-decoration: none;
-        }
-        nav a:hover, nav a:focus-visible { color: var(--ink); }
-        .hero { padding: clamp(68px, 10vw, 128px) 0 clamp(52px, 8vw, 96px); }
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin: 0 0 20px;
-            color: #5d594d;
+            min-height: 44px;
             font-size: 13px;
-            font-weight: 760;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
+            font-weight: 550;
+            text-decoration: none;
         }
-        .eyebrow::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            border-radius: 99px;
-            background: #72a85f;
-            box-shadow: 0 0 0 5px rgba(114, 168, 95, 0.15);
+        .site-nav a:hover, .site-nav .contact-link { color: var(--blue); }
+        .hero {
+            padding: clamp(56px, 7vw, 92px) 0 clamp(56px, 7vw, 88px);
+            text-align: center;
         }
         h1 {
-            max-width: 900px;
-            margin: 0;
-            font-size: clamp(52px, 9vw, 104px);
-            line-height: 0.94;
-            letter-spacing: -0.065em;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: clamp(48px, 7.4vw, 88px);
+            font-weight: 700;
+            line-height: .99;
+            letter-spacing: -.061em;
+            text-wrap: balance;
         }
         .hero-copy {
-            max-width: 620px;
-            margin: 30px 0 0;
-            color: #66665e;
-            font-size: clamp(18px, 2.2vw, 23px);
+            max-width: 540px;
+            margin: 22px auto 0;
+            color: var(--muted);
+            font-size: clamp(17px, 2vw, 21px);
             line-height: 1.45;
+            text-wrap: pretty;
         }
-        .apps { display: grid; gap: 28px; padding-bottom: 96px; }
-        .app-card {
-            position: relative;
-            isolation: isolate;
-            display: grid;
-            grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-            min-height: 540px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.62);
-            border-radius: var(--radius);
-            box-shadow: 0 24px 70px rgba(70, 56, 36, 0.09);
-        }
-        .app-card::after {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            width: 460px;
-            height: 460px;
-            right: -140px;
-            bottom: -220px;
-            border-radius: 50%;
-            background: rgba(255,255,255,.23);
-        }
-        .app-copy {
+        .hero-actions {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
             justify-content: center;
-            align-items: flex-start;
-            padding: clamp(38px, 6vw, 76px);
+            gap: 12px;
+            margin: 24px auto 0;
         }
-        .app-icon {
-            width: 92px;
-            height: 92px;
-            margin-bottom: 28px;
-            border-radius: 22px;
-            box-shadow: 0 13px 30px rgba(35, 27, 58, 0.18);
-        }
-        .label {
-            display: inline-flex;
-            align-items: center;
-            min-height: 28px;
-            margin-bottom: 18px;
-            padding: 5px 11px;
-            border: 1px solid currentColor;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 780;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-        }
-        .app-card h2 {
-            margin: 0;
-            font-size: clamp(36px, 5vw, 58px);
-            line-height: 1;
-            letter-spacing: -0.05em;
-        }
-        .tagline {
-            max-width: 520px;
-            margin: 21px 0 30px;
-            font-size: clamp(17px, 2vw, 20px);
-            line-height: 1.5;
-        }
-        .actions { display: flex; flex-wrap: wrap; gap: 12px; }
         .button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 9px;
-            min-height: 50px;
-            padding: 13px 19px;
-            border: 1px solid rgba(28, 26, 23, 0.16);
-            border-radius: 14px;
-            background: rgba(255,255,255,.67);
-            font-size: 15px;
-            font-weight: 730;
-            text-decoration: none;
-            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-        }
-        .button.primary { color: white; border-color: var(--ink); background: var(--ink); }
-        .button.disabled {
-            color: rgba(32, 32, 24, .52);
-            border-color: rgba(32, 32, 24, .1);
-            background: rgba(255, 255, 255, .38);
-            cursor: not-allowed;
-        }
-        .button:hover, .button:focus-visible {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(40, 35, 27, .13);
-        }
-        .button.disabled:hover { transform: none; box-shadow: none; }
-        .store-icon {
-            flex: 0 0 auto;
-            width: 19px;
-            height: 19px;
-        }
-        .button.disabled .store-icon { opacity: .58; }
-        .app-art {
-            position: relative;
-            display: grid;
-            place-items: center;
-            min-height: 380px;
-            padding: 48px;
-        }
-        .world-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(110px, 160px));
-            gap: 16px;
-            transform: rotate(3deg);
-        }
-        .puzzle-piece {
-            display: grid;
-            place-items: center;
-            aspect-ratio: 1;
-            border-radius: 34px;
-            box-shadow: inset 0 2px 0 rgba(255,255,255,.42), 0 18px 30px rgba(62,45,94,.15);
-        }
-        .puzzle-piece img {
-            width: 84%;
-            height: 84%;
-            object-fit: contain;
-            filter: drop-shadow(0 8px 8px rgba(40, 25, 61, .12));
-        }
-        .puzzle-piece:nth-child(1) { background: #a667e8; transform: translateY(9px); }
-        .puzzle-piece:nth-child(2) { background: #f4c64f; transform: rotate(3deg); }
-        .puzzle-piece:nth-child(3) { background: #ed6d67; transform: rotate(-3deg); }
-        .puzzle-piece:nth-child(4) { background: #54a6ec; transform: translateY(-8px); }
-        .puzzle { color: #342a4b; background: linear-gradient(135deg, #fff2a8 0%, #f5ddca 46%, #dcd5ff 100%); }
-        .puzzle .app-art { background: radial-gradient(circle at 60% 42%, rgba(255,255,255,.75), transparent 42%); }
-        .animals { color: #16395c; background: linear-gradient(135deg, #d9f3ff 0%, #cce9e0 50%, #ffe1bd 100%); }
-        .animals::after { display: none; }
-        .animal-scene {
-            position: relative;
-            display: grid;
-            place-items: center;
-            width: min(390px, 100%);
-            aspect-ratio: 1;
-        }
-        .animal-characters {
-            width: 94%;
-            filter: drop-shadow(0 24px 22px rgba(22,57,92,.14));
-        }
-        .values {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            overflow: hidden;
-            margin-bottom: 96px;
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            background: var(--line);
-        }
-        .value { padding: 34px; background: rgba(255,255,255,.66); }
-        .value strong { display: block; margin-bottom: 8px; font-size: 17px; }
-        .value span { color: #66665e; font-size: 15px; }
-        .info-section { margin-bottom: 80px; }
-        .info-section h2 { max-width: 800px; margin: 0 0 24px; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -.035em; }
-        .info-section p { max-width: 760px; color: var(--muted); line-height: 1.7; }
-        .info-section a, .app-details a { text-underline-offset: 4px; }
-        .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-        .comparison article { padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,.66); }
-        .comparison h3 { margin: 0; font-size: 23px; }
-        .comparison p:last-child { margin-bottom: 0; }
-        .faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-        .faq summary { cursor: pointer; font-size: 19px; font-weight: 650; }
-        .faq details p { margin-bottom: 0; }
-        .app-details { line-height: 1.65; }
-        :focus-visible { outline: 3px solid #365a95; outline-offset: 5px; }
-        .consent-banner :focus-visible { outline-color: #fff; }
-        @media (max-width: 800px) { .comparison { grid-template-columns: 1fr; } }
-        footer {
-            display: flex;
-            justify-content: space-between;
-            gap: 28px;
-            padding: 35px 0 46px;
-            border-top: 1px solid var(--line);
-            color: #66665e;
+            gap: 8px;
+            min-height: 44px;
+            padding: 8px 17px;
+            border: 1px solid transparent;
+            border-radius: 100px;
+            background: #fff;
             font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color .18s ease, border-color .18s ease;
         }
-        footer p { margin: 0; }
-        footer a { text-underline-offset: 3px; }
-        .footer-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .button:hover { border-color: #b6b6bd; }
+        .button.primary { color: #fff; background: var(--blue); }
+        .button.primary:hover { border-color: transparent; background: #005bb8; }
+        .hero-actions .button:not(.primary) { background: var(--surface); }
+        .store-icon { flex: 0 0 auto; width: 16px; height: 16px; }
+        .apps { display: grid; gap: clamp(24px, 4vw, 44px); }
+        .app-card {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: clamp(28px, 5vw, 64px);
+            padding: clamp(32px, 5vw, 62px);
+            border-radius: var(--radius);
+            background: var(--surface);
+            scroll-margin-top: 24px;
+        }
+        .app-icon {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 18px;
+            border-radius: 15px;
+            box-shadow: 0 1px 5px rgba(29, 29, 31, .12);
+        }
+        .app-card h2, .about h2 {
+            margin: 0;
+            font-weight: 680;
+            line-height: 1.08;
+            letter-spacing: -.045em;
+        }
+        .app-card h2 { font-size: clamp(34px, 4.1vw, 52px); }
+        .tagline {
+            max-width: 410px;
+            margin: 14px 0 20px;
+            color: var(--muted);
+            font-size: clamp(16px, 1.6vw, 18px);
+            text-wrap: pretty;
+        }
+        .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 44px;
+            color: var(--blue);
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            text-underline-offset: 3px;
+        }
+        .text-link:hover { text-decoration: underline; }
+        .text-link span[aria-hidden] { font-size: 1.18em; line-height: 1; }
+        .app-copy > .text-link { margin: 8px 0 -7px; }
+        .app-art {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 1.25;
+            padding: 8px;
+            overflow: hidden;
+            border-radius: 22px;
+            background: #fff;
+        }
+        .app-art img {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+        .animal-art img {
+            padding: clamp(10px, 2.4vw, 28px);
+            background: linear-gradient(160deg, #f8f3d9, #e1efda);
+            object-fit: contain;
+        }
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 32px;
+            padding: clamp(28px, 5vw, 48px) 0;
+            margin-block: clamp(16px, 4vw, 48px);
+        }
+        .about h2 { font-size: clamp(26px, 3.2vw, 36px); }
+        .about p { max-width: 520px; margin: 10px 0 0; color: var(--muted); text-wrap: pretty; }
+        .about-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+        .site-footer {
+            padding: 22px 0 28px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            background: var(--surface);
+            font-size: 13px;
+        }
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px 24px;
+        }
+        .footer-identity, .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px 16px;
+            margin: 0;
+        }
+        .footer-nip { white-space: nowrap; }
+        .site-footer a, .cookie-settings { text-underline-offset: 3px; }
         .cookie-settings {
             padding: 0;
             border: 0;
@@ -313,7 +241,6 @@
             background: none;
             font: inherit;
             text-decoration: underline;
-            text-underline-offset: 3px;
             cursor: pointer;
         }
         .consent-banner {
@@ -331,7 +258,7 @@
             border: 1px solid rgba(255, 255, 255, .16);
             border-radius: 20px;
             color: white;
-            background: rgba(32, 32, 24, .97);
+            background: #1d1d1f;
             box-shadow: 0 22px 65px rgba(24, 22, 16, .3);
         }
         .consent-banner[hidden] { display: none; }
@@ -353,27 +280,21 @@
         }
         .consent-button.accept { color: var(--ink); border-color: white; background: white; }
         .consent-button:hover, .consent-button:focus-visible { transform: translateY(-1px); }
-        @media (max-width: 800px) {
-            nav a:not(:last-child) { display: none; }
-            .hero { padding-top: 72px; }
-            .app-card { grid-template-columns: 1fr; }
-            .app-copy { padding-bottom: 32px; }
-            .app-art { grid-row: 1; min-height: 330px; padding: 42px 24px 12px; }
-            .world-grid { grid-template-columns: repeat(2, 118px); }
-            .animals .app-art { grid-row: 1; }
-            .values { grid-template-columns: 1fr; }
+        .consent-banner :focus-visible { outline-color: #fff; }
+        @media (min-width: 761px) {
+            .app-card:nth-child(even) .app-art { grid-column: 1; grid-row: 1; }
         }
-        @media (max-width: 520px) {
-            .wrap { width: min(100% - 28px, 1160px); }
-            .site-header { min-height: 72px; }
-            h1 { font-size: clamp(48px, 16vw, 72px); }
-            .app-card { border-radius: 25px; }
-            .app-copy { padding: 34px 24px 38px; }
-            .app-icon { width: 78px; height: 78px; border-radius: 19px; }
-            .app-art { min-height: 285px; }
-            .animal-scene { width: 280px; }
-            footer { flex-direction: column; }
-            .consent-banner { padding: 19px; }
+        @media (max-width: 760px) {
+            .wrap { width: min(100% - 40px, 1080px); }
+            .app-card { grid-template-columns: 1fr; }
+            .app-art { max-width: 480px; width: 100%; justify-self: center; }
+        }
+        @media (max-width: 420px) {
+            .site-nav { column-gap: 12px; }
+            .site-nav a { font-size: 12px; }
+            .brand { font-size: 15px; }
+            .app-card { padding: 24px; }
+            .consent-banner { padding: 18px; }
             .consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -461,118 +382,93 @@
     </script>
 </head>
 <body>
-    <header class="site-header wrap">
-        <a class="brand" href="/" aria-label="Kostin Apps home">
-            <span class="brand-mark" aria-hidden="true">K</span>
-            <span>Kostin Apps</span>
-        </a>
-        <nav aria-label="Main navigation">
-            <a href="#apps">Apps</a>
-            <a href="#questions">For parents</a>
-            <a href="https://apps.apple.com/us/developer/mikhail-kostin/id1526948314">App Store</a>
-            <a href="mailto:hello@kostin.app">Contact</a>
-        </nav>
+    <header class="site-header">
+        <div class="header-inner wrap">
+            <a class="brand" href="/" aria-label="Kostin Apps home">Kostin Apps</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#animal-sounds">Animal Sounds</a>
+                <a href="#puzzle-garden">Puzzle Garden</a>
+                <a class="contact-link" href="mailto:hello@kostin.app">Contact</a>
+            </nav>
+        </div>
     </header>
     <main>
-        <section class="hero wrap">
-            <p class="eyebrow">Independent app studio</p>
-            <h1>Playful apps for curious minds.</h1>
-            <p class="hero-copy">Discover Puzzle Garden and Animal Sounds: picture puzzles, animal sounds, and discovery games for children on iOS and Android.</p>
+        <section class="hero wrap" aria-labelledby="hero-title">
+            <h1 id="hero-title">Playful apps for curious minds.</h1>
+            <p class="hero-copy">Picture puzzles and animal discovery games for iPhone, iPad, and Android.</p>
+            <div class="hero-actions">
+                <a class="button primary" href="#animal-sounds">Explore Animal Sounds</a>
+                <a class="button" href="#puzzle-garden">Explore Puzzle Garden</a>
+            </div>
         </section>
         <section class="apps wrap" id="apps" aria-label="Our apps">
-            <article class="app-card puzzle">
+            <article class="app-card" id="animal-sounds" aria-labelledby="animal-title">
                 <div class="app-copy">
-                    <img class="app-icon" src="./img/puzzle-garden-icon.png" alt="Puzzle Garden app icon" />
-                    <span class="label">Available on the App Store and Google Play</span>
-                    <h2>Puzzle Garden</h2>
-                    <p class="tagline">Little worlds, piece by piece. Explore 200 picture puzzles made for children ages 3–7, on iPhone, iPad, and Android.</p>
-                    <p class="app-details">Choose 4, 6, 9, or 16 pieces, with an optional picture guide and straight or jigsaw edges. Puzzle pictures are bundled for offline play.</p>
-                    <div class="actions">
-                        <a class="button primary" href="https://apps.apple.com/us/app/puzzle-garden-little-worlds/id6800304304">
-                            <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.31.03-1.74-.78-3.25-.78-1.52 0-2 .75-3.24.81-1.3.05-2.29-1.31-3.12-2.54-1.69-2.44-2.98-6.88-1.25-9.88.86-1.49 2.43-2.43 4.11-2.46 1.28-.03 2.49.87 3.25.87.72 0 2.22-1.07 3.74-.91.63.03 2.4.25 3.53 1.91-.09.06-2.11 1.24-2.09 3.72.03 2.96 2.6 3.95 2.63 3.96-.02.07-.41 1.42-1.35 2.82M14.67 5.5c.7-.84 1.17-2.01 1.04-3.18-1.01.04-2.23.67-2.94 1.51-.64.74-1.2 1.93-1.05 3.08 1.13.09 2.26-.57 2.95-1.41z" /></svg>
-                            <span>Download on the App Store</span>
-                        </a>
-                        <a class="button primary" href="https://play.google.com/store/apps/details?id=com.kostin.puzzle">
-                            <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.4 2.2 13 12 3.4 21.8c-.25-.35-.4-.79-.4-1.3v-17c0-.5.15-.95.4-1.3Z" /><path fill="#4285f4" d="m3.9 2.05 11.75 6.7L13 12 3.4 2.2c.14-.12.3-.17.5-.15Z" /><path fill="#fbbc04" d="m15.65 8.75 4.18 2.38c.9.51.9 1.23 0 1.74l-4.18 2.38L13 12l2.65-3.25Z" /><path fill="#ea4335" d="m13 12 2.65 3.25L3.9 21.95c-.2.02-.36-.03-.5-.15L13 12Z" /></svg>
-                            <span>Get it on Google Play</span>
-                        </a>
-                        <a class="button" href="https://puzzle.kostin.app">Try the picture puzzle</a>
-                    </div>
-                </div>
-                <div class="app-art" aria-hidden="true">
-                    <div class="world-grid">
-                        <span class="puzzle-piece"><img src="./img/puzzle-dinosaurs.webp" alt="" /></span>
-                        <span class="puzzle-piece"><img src="./img/puzzle-space.webp" alt="" /></span>
-                        <span class="puzzle-piece"><img src="./img/puzzle-ocean.webp" alt="" /></span>
-                        <span class="puzzle-piece"><img src="./img/puzzle-fairy-tales.webp" alt="" /></span>
-                    </div>
-                </div>
-            </article>
-            <article class="app-card animals">
-                <div class="app-copy">
-                    <img class="app-icon" src="./img/animal-sounds-icon.png" alt="Animal Sounds app icon" />
-                    <span class="label">Animal discovery for little learners</span>
-                    <h2>Animal Sounds</h2>
-                    <p class="tagline">Listen, guess, and discover animal sounds, puzzles, and quizzes with your little learner. Available on iPhone, iPad, and Android.</p>
-                    <p class="app-details">Switch between real photos and cartoons. The free package includes 12 animals, with additional content available through optional in-app purchases.</p>
+                    <img class="app-icon" src="./img/animal-sounds-icon.png" alt="" width="64" height="64" loading="lazy" />
+                    <h2 id="animal-title">Animal Sounds</h2>
+                    <p class="tagline">Listen to animal voices and explore with puzzles and quizzes. Switch between real photos and cartoons, and start with 12 free animals.</p>
                     <div class="actions">
                         <a class="button primary" href="https://apps.apple.com/us/app/animal-sounds-learn-play/id6748567850">
                             <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.31.03-1.74-.78-3.25-.78-1.52 0-2 .75-3.24.81-1.3.05-2.29-1.31-3.12-2.54-1.69-2.44-2.98-6.88-1.25-9.88.86-1.49 2.43-2.43 4.11-2.46 1.28-.03 2.49.87 3.25.87.72 0 2.22-1.07 3.74-.91.63.03 2.4.25 3.53 1.91-.09.06-2.11 1.24-2.09 3.72.03 2.96 2.6 3.95 2.63 3.96-.02.07-.41 1.42-1.35 2.82M14.67 5.5c.7-.84 1.17-2.01 1.04-3.18-1.01.04-2.23.67-2.94 1.51-.64.74-1.2 1.93-1.05 3.08 1.13.09 2.26-.57 2.95-1.41z" /></svg>
                             <span>Download on the App Store</span>
                         </a>
-                        <a class="button primary" href="https://play.google.com/store/apps/details?id=com.kostin.moo">
+                        <a class="button" href="https://play.google.com/store/apps/details?id=com.kostin.moo">
                             <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.4 2.2 13 12 3.4 21.8c-.25-.35-.4-.79-.4-1.3v-17c0-.5.15-.95.4-1.3Z" /><path fill="#4285f4" d="m3.9 2.05 11.75 6.7L13 12 3.4 2.2c.14-.12.3-.17.5-.15Z" /><path fill="#fbbc04" d="m15.65 8.75 4.18 2.38c.9.51.9 1.23 0 1.74l-4.18 2.38L13 12l2.65-3.25Z" /><path fill="#ea4335" d="m13 12 2.65 3.25L3.9 21.95c-.2.02-.36-.03-.5-.15L13 12Z" /></svg>
                             <span>Get it on Google Play</span>
                         </a>
-                        <a class="button" href="https://animalsounds.kostin.app">Try animal sounds</a>
                     </div>
+                    <a class="text-link" href="https://animalsounds.kostin.app/">Hear six animal sounds <span aria-hidden="true">›</span></a>
                 </div>
-                <div class="app-art" aria-hidden="true">
-                    <div class="animal-scene">
-                        <img class="animal-characters" src="./img/animal-friends.png" alt="" />
+                <div class="app-art animal-art">
+                    <img src="./img/animal-friends.png" alt="A group of cartoon animals from Animal Sounds" width="1024" height="1024" loading="lazy" />
+                </div>
+            </article>
+            <article class="app-card" id="puzzle-garden" aria-labelledby="puzzle-title">
+                <div class="app-copy">
+                    <img class="app-icon" src="./img/puzzle-garden-icon.png" alt="" width="64" height="64" loading="lazy" />
+                    <h2 id="puzzle-title">Puzzle Garden</h2>
+                    <p class="tagline">200 picture puzzles for ages 3–7, with 4, 6, 9, or 16 pieces. Play offline with straight or jigsaw edges and an optional picture guide.</p>
+                    <div class="actions">
+                        <a class="button primary" href="https://apps.apple.com/us/app/puzzle-garden-little-worlds/id6800304304">
+                            <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.31.03-1.74-.78-3.25-.78-1.52 0-2 .75-3.24.81-1.3.05-2.29-1.31-3.12-2.54-1.69-2.44-2.98-6.88-1.25-9.88.86-1.49 2.43-2.43 4.11-2.46 1.28-.03 2.49.87 3.25.87.72 0 2.22-1.07 3.74-.91.63.03 2.4.25 3.53 1.91-.09.06-2.11 1.24-2.09 3.72.03 2.96 2.6 3.95 2.63 3.96-.02.07-.41 1.42-1.35 2.82M14.67 5.5c.7-.84 1.17-2.01 1.04-3.18-1.01.04-2.23.67-2.94 1.51-.64.74-1.2 1.93-1.05 3.08 1.13.09 2.26-.57 2.95-1.41z" /></svg>
+                            <span>Download on the App Store</span>
+                        </a>
+                        <a class="button" href="https://play.google.com/store/apps/details?id=com.kostin.puzzle">
+                            <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.4 2.2 13 12 3.4 21.8c-.25-.35-.4-.79-.4-1.3v-17c0-.5.15-.95.4-1.3Z" /><path fill="#4285f4" d="m3.9 2.05 11.75 6.7L13 12 3.4 2.2c.14-.12.3-.17.5-.15Z" /><path fill="#fbbc04" d="m15.65 8.75 4.18 2.38c.9.51.9 1.23 0 1.74l-4.18 2.38L13 12l2.65-3.25Z" /><path fill="#ea4335" d="m13 12 2.65 3.25L3.9 21.95c-.2.02-.36-.03-.5-.15L13 12Z" /></svg>
+                            <span>Get it on Google Play</span>
+                        </a>
                     </div>
+                    <a class="text-link" href="https://puzzle.kostin.app/">Try the monkey puzzle <span aria-hidden="true">›</span></a>
+                </div>
+                <div class="app-art">
+                    <img src="./img/puzzle-monkey.webp" alt="A monkey swinging through the jungle in a Puzzle Garden picture" width="512" height="512" loading="lazy" />
                 </div>
             </article>
         </section>
-        <section class="values wrap" aria-label="What our apps value">
-            <div class="value"><strong>Made for little hands</strong><span>Simple controls and age-appropriate experiences.</span></div>
-            <div class="value"><strong>Try together</strong><span>Explore a picture puzzle or animal sounds on the app websites.</span></div>
-            <div class="value"><strong>Choose your device</strong><span>Find both apps on the App Store and Google Play.</span></div>
-        </section>
-        <section class="info-section wrap" aria-labelledby="choose-title">
-            <p class="eyebrow">Find your next little adventure</p>
-            <h2 id="choose-title">Which app fits your child’s curiosity?</h2>
-            <div class="comparison">
-                <article><h3>For picture-puzzle explorers</h3><p>Puzzle Garden is for children ages 3–7 who enjoy fitting pieces together to reveal a picture. Start with fewer pieces, then choose a larger puzzle when your child wants a different challenge.</p><p><a href="https://puzzle.kostin.app/">Try the free monkey puzzle</a> together in your browser before exploring the app.</p></article>
-                <article><h3>For animal-sound explorers</h3><p>Animal Sounds gives parents and little learners a way to explore animal voices, pictures, puzzles, and quizzes together. Listen to a sound, name the animal, and talk about what you hear.</p><p><a href="https://animalsounds.kostin.app/">Try six animal sounds</a> in your browser to see what catches your child’s interest.</p></article>
+        <section class="about wrap" aria-labelledby="about-title">
+            <div>
+                <h2 id="about-title">Made by Mikhail Kostin</h2>
+                <p>I build simple games for young children and the families playing alongside them.</p>
+            </div>
+            <div class="about-links">
+                <a class="text-link" href="mailto:hello@kostin.app">hello@kostin.app <span aria-hidden="true">›</span></a>
+                <a class="text-link" href="https://apps.apple.com/us/developer/mikhail-kostin/id1526948314">App Store profile <span aria-hidden="true">›</span></a>
             </div>
         </section>
-        <section class="info-section faq wrap" id="questions" aria-labelledby="questions-title">
-            <h2 id="questions-title">Questions from parents</h2>
-            <details><summary>Which devices can we use?</summary><p>Both Puzzle Garden and Animal Sounds are available for iPhone and iPad through the App Store, and for Android through Google Play. Check each store listing for current device and operating-system requirements.</p></details>
-            <details><summary>Which app should we try first?</summary><p>Choose Puzzle Garden for picture puzzles with different piece counts, or Animal Sounds for listening to animals and exploring pictures and games together. Both app websites have browser demos linked above.</p></details>
-            <details><summary>Where can I find current prices and purchases?</summary><p>Use the App Store and Google Play buttons for each app above. Those listings show current prices and available in-app purchases for your region. Animal Sounds includes a free package of 12 animals, with optional purchases for additional content.</p></details>
-            <details><summary>Can Puzzle Garden be played offline?</summary><p>Yes. Puzzle Garden bundles its puzzle pictures for offline play. Download the app before taking it on a trip. The browser demos need an internet connection to load.</p></details>
-            <details><summary>Where can I read the apps’ privacy policies?</summary><p>Read the <a href="https://puzzle.kostin.app/privacy-policy.html">Puzzle Garden privacy policy</a> and the <a href="https://animalsounds.kostin.app/privacy-policy.html">Animal Sounds privacy policy</a> for app-specific information. The <a href="/privacy.html">Kostin Apps website privacy policy</a> explains analytics on this website.</p></details>
-        </section>
-        <section class="info-section wrap" aria-labelledby="about-title">
-            <p class="eyebrow">Meet the maker</p>
-            <h2 id="about-title">Independent apps by Mikhail Kostin</h2>
-            <p>Kostin Apps is the home of Puzzle Garden and Animal Sounds, created by independent developer Mikhail Kostin. These apps bring picture puzzles and animal discovery to young children and the families exploring alongside them.</p>
-            <p>Have a question or feedback? Write to <a href="mailto:hello@kostin.app">hello@kostin.app</a>.</p>
-        </section>
     </main>
-    <footer class="wrap">
-        <p>Independent apps by Mikhail Kostin.</p>
-        <p class="footer-links">
-            <a href="mailto:hello@kostin.app">hello@kostin.app</a>
-            <span aria-hidden="true">·</span>
-            <a href="/privacy.html">Privacy</a>
-            <span aria-hidden="true">·</span>
-            <button class="cookie-settings" id="cookie-settings" type="button">Cookie settings</button>
-            <span aria-hidden="true">·</span>
-            <span>© <span id="year">2026</span></span>
-        </p>
+    <footer class="site-footer">
+        <div class="footer-inner wrap">
+            <p class="footer-identity">
+                <span>© <span id="year">2026</span> Mikhail Kostin</span>
+                <span class="footer-nip">NIP 5273015078</span>
+            </p>
+            <nav class="footer-links" aria-label="Privacy and cookie settings">
+                <a href="/privacy.html">Website privacy</a>
+                <a href="https://puzzle.kostin.app/privacy-policy.html">Puzzle Garden privacy</a>
+                <a href="https://animalsounds.kostin.app/privacy-policy.html">Animal Sounds privacy</a>
+                <button class="cookie-settings" id="cookie-settings" type="button">Cookie settings</button>
+            </nav>
+        </div>
     </footer>
 
     <section class="consent-banner" id="consent-banner" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-description" hidden>
